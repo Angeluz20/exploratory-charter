@@ -322,3 +322,26 @@
 .kbd { background: rgba(255,255,255,0.06); border-color: transparent; }
 .sync-log { background: var(--surface-low); border-color: transparent; }
 .glass-modal-overlay { background: rgba(10,10,12,0.7); backdrop-filter: blur(6px); }
+
+@media (max-width: 767px) {
+  .app-shell { --sidebar-w: 0px; }
+  .sidebar { display: none; }
+  [data-notes-panel] { display: none !important; }
+  .topbar { left: var(--shell-gap); padding: 0 12px; gap: 10px; border-radius: 12px; }
+  .main-content { margin-left: 0; padding-bottom: 88px; }
+  .page { padding: 20px 14px; padding-right: 14px; }
+}
+
+.mobile-nav {
+  position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 70;
+  display: flex; gap: 6px; padding: 6px;
+  background: var(--surface); border: 1px solid var(--outline); border-radius: 14px;
+}
+.mobile-nav-item {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; border-radius: 10px; font-size: 13px; font-weight: 600; color: #a8a8b4;
+}
+.mobile-nav-item.active { background: rgba(255,255,255,0.09); color: #f4f4f8; }
+.mobile-nav-item.locked { opacity: 0.45; }
+.mobile-nav-item .stepper-node { width: 20px; height: 20px; font-size: 11px; }
+@media (min-width: 768px) { .mobile-nav { display: none; } }

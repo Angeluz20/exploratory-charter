@@ -136,7 +136,7 @@ export function ReportCard() {
                     </SkeletonField>
                 </div>
 
-                <div className="flex gap-2.5">
+                <div className="flex gap-2.5 max-md:flex-col">
                     <Button variant="action" className="flex-1" onClick={downloadHtml}>
                         <Globe size={14} /> {t('report.generateBtn')}
                     </Button>

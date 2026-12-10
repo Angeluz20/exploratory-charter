@@ -54,7 +54,7 @@ export function MissionCard() {
         <Card>
             <CardHeader>
                 <CardHeaderIcon><Compass size={16} /></CardHeaderIcon>
-                <CardTitle className="flex-1">{t('mission.title')}</CardTitle>
+                <CardTitle className="flex-1 max-md:basis-[calc(100%-3rem)]">{t("mission.title")}</CardTitle>
                 <Button variant="ghost" size="xs" onClick={saveAsTemplate}>
                     <BookmarkPlus size={12} /> {t('templates.saveBtn')}
                 </Button>

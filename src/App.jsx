@@ -398,7 +398,7 @@ function Inner() {
             <header className="topbar">
                 <Button
                     variant="ghost" size="icon"
-                    className="-ml-3 -mr-4 flex-shrink-0"
+                    className="-ml-3 -mr-4 flex-shrink-0 max-md:hidden"
                     onClick={toggleSidebar}
                     aria-controls="app-sidebar"
                     aria-expanded={!sidebarHidden}
@@ -407,7 +407,7 @@ function Inner() {
                 >
                     {sidebarHidden ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
                 </Button>
-                <div className="text-[13px] font-semibold text-on-s3 tracking-[0.05em]">
+                <div className={`text-[13px] font-semibold text-on-s3 tracking-[0.05em] ${isDemo ? 'max-md:hidden' : 'max-md:truncate'}`}>
                     {config?.project || t('topbar.dashboard')}
                 </div>
                 {isOffline && (
@@ -417,7 +417,7 @@ function Inner() {
                 )}
                 {isDemo && (
                     <div className="flex items-center gap-2" title={t('app.demoDesc')}>
-                        <span className="inline-flex items-center rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-on-surface">
+                        <span className="inline-flex items-center rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-on-surface whitespace-nowrap max-md:hidden">
                             {t('app.demoBadge')}
                         </span>
                         <Button variant="outline" size="xs" onClick={handleLogoutClick}>{t('app.demoExit')}</Button>
@@ -442,25 +442,25 @@ function Inner() {
                         <Info size={15} />
                     </Button>
 
-                    <Separator orientation="vertical" className="h-5 mx-1" />
+                    <Separator orientation="vertical" className="h-5 mx-1 max-md:hidden" />
 
-                    <SaveIndicator lastSavedAt={lastSavedAt} />
+                    <span className="max-md:hidden"><SaveIndicator lastSavedAt={lastSavedAt} /></span>
 
                     <Button
                         variant="ghost" size="sm"
                         onClick={() => setPaletteOpen(true)}
                         title={t('palette.hint')}
                         aria-label={t('palette.title')}
-                        className="text-on-s3"
+                        className="text-on-s3 max-md:hidden"
                     >
                         <kbd className="kbd">Ctrl K</kbd>
                     </Button>
 
                     <LangToggle />
 
-                    <Separator orientation="vertical" className="h-5 mx-1" />
+                    <Separator orientation="vertical" className="h-5 mx-1 max-md:hidden" />
 
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-2.5 max-md:hidden">
                         <div className="w-8 h-8 rounded-full border border-white/15 bg-surface-high flex items-center justify-center overflow-hidden flex-shrink-0">
                             {currentUser?.avatarUrl && !avatarFailed ? (
                                 <img
@@ -487,12 +487,12 @@ function Inner() {
                         </div>
                     </div>
 
-                    <Separator orientation="vertical" className="h-5 mx-1" />
+                    <Separator orientation="vertical" className="h-5 mx-1 max-md:hidden" />
 
-                    <Button variant="ghost" size="icon" onClick={openSettings} title={t('topbar.settings')}>
+                    <Button variant="ghost" size="icon" onClick={openSettings} title={t('topbar.settings')} className="max-md:hidden">
                         <Settings size={15} />
                     </Button>
-                    <Button variant="ghost" size="icon" onClick={handleReset} title={t('topbar.reset')}>
+                    <Button variant="ghost" size="icon" onClick={handleReset} title={t('topbar.reset')} className="max-md:hidden">
                         <RefreshCw size={15} />
                     </Button>
                     <Button
@@ -505,6 +505,26 @@ function Inner() {
                     </Button>
                 </div>
             </header>
+
+            <nav className="mobile-nav md:hidden" aria-label="Etapas">
+                {STEPS.map((s, idx) => {
+                    const isActive = s.id === activeStep;
+                    const prevId = prevGatedId(idx);
+                    const canNav = s.freeNav || idx <= curIdx || (prevId ? isStepDone[prevId] : true);
+                    return (
+                        <button
+                            key={s.id}
+                            onClick={() => canNav && navigate(s.id)}
+                            aria-current={isActive ? 'step' : undefined}
+                            aria-disabled={!canNav || undefined}
+                            className={`mobile-nav-item${isActive ? ' active' : ''}${!canNav ? ' locked' : ''}`}
+                        >
+                            <span className="stepper-node">{idx + 1}</span>
+                            {s.label}
+                        </button>
+                    );
+                })}
+            </nav>
 
             <div className="main-content">
 

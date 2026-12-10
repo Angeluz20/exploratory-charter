@@ -17,7 +17,7 @@ Card.displayName = 'Card'
 const CardHeader = React.forwardRef(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn('flex items-center gap-3 px-5 py-4 border-b border-white/[0.13]', className)}
+    className={cn('flex items-center gap-3 px-5 py-4 border-b border-white/[0.13] max-md:flex-wrap max-md:px-4', className)}
     {...props}
   />
 ))

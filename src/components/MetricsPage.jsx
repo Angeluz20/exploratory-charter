@@ -453,7 +453,7 @@ export function MetricsPage() {
 
     return (
         <div className="page page-enter" ref={panelRef}>
-            <div className="mb-6 flex items-start justify-between gap-6">
+            <div className="mb-6 flex items-start justify-between gap-6 max-md:flex-col max-md:gap-4">
                 <div>
                     <div className="flex items-center gap-2.5">
                         <h1 className="text-2xl font-display font-bold text-on-surface tracking-tight">
@@ -574,7 +574,7 @@ export function MetricsPage() {
                                         getLabel={typeOptionLabel}
                                     />
                                 </div>
-                                <div className="flex items-center gap-4">
+                                <div className="flex items-center gap-4 max-md:flex-col max-md:items-stretch">
                                     <div className="flex flex-col gap-2 flex-1">
                                         {qaChartData.length === 0 ? (
                                             <Empty label={t('metrics.teamFilteredEmpty')} />
@@ -587,7 +587,7 @@ export function MetricsPage() {
                                             ))
                                         )}
                                     </div>
-                                    <div className="flex flex-col gap-3 flex-shrink-0 border-l border-white/[0.13] pl-4" style={{ minWidth: 140 }}>
+                                    <div className="flex flex-col gap-3 flex-shrink-0 border-l border-white/[0.13] pl-4 max-md:border-l-0 max-md:border-t max-md:pl-0 max-md:pt-3 md:min-w-[140px]">
                                         <div>
                                             <div className="text-[11px] font-bold tracking-[0.07em] uppercase text-on-s3">{t('metrics.teamTotal')}</div>
                                             <div className="text-2xl font-bold font-display text-primary">{visibleTotal}</div>
@@ -717,7 +717,7 @@ export function MetricsPage() {
                     </CardContent>
                 </Card>
 
-                <div className="grid grid-cols-[1fr_1.8fr] gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-[1fr_1.8fr] gap-4">
 
                     <Card>
                         <CardHeader>

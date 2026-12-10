@@ -341,7 +341,7 @@ export function FindingsCard({ isCompact, onEditFinding }) {
                     <div
                         role="radiogroup"
                         aria-label={t('bug.severity')}
-                        className={`grid gap-1.5 mb-1.5 ${isCompact ? 'grid-cols-3' : 'grid-cols-3 sm:grid-cols-6'}`}
+                        className={`grid gap-1.5 mb-1.5 ${isCompact ? 'grid-cols-3 max-sm:grid-cols-2' : 'grid-cols-3 sm:grid-cols-6'}`}
                     >
                         {SEV_KEYS.map((s, i) => (
                             <button
@@ -536,7 +536,7 @@ export function FindingsCard({ isCompact, onEditFinding }) {
                         </div>
                     )}
 
-                    <div className="flex gap-2 mt-3">
+                    <div className="flex gap-2 mt-3 max-md:flex-col">
                         <Button variant="action" className="flex-1" onClick={addFinding}>
                             <Plus size={16} /> {t('findings.registerBtn')}
                         </Button>
@@ -620,7 +620,7 @@ export function FindingsCard({ isCompact, onEditFinding }) {
                                         background: `var(--sev-${cssKey})`
                                     }} />
                                     <div className="flex-1 p-3 min-w-0 overflow-hidden">
-                                        <div className="flex items-center justify-between mb-1.5">
+                                        <div className="flex items-center justify-between mb-1.5 max-md:flex-wrap max-md:gap-y-2">
                                             <div className="flex items-center gap-1.5 min-w-0 overflow-hidden">
                                                 <span className={`finding-sev-icon ${css}`} style={{ width: 20, height: 20, borderRadius: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, flexShrink: 0 }}>
                                                     {SEV_ICON[f.sev]}
@@ -642,7 +642,7 @@ export function FindingsCard({ isCompact, onEditFinding }) {
                                                         onClick={() => onEditFinding(realIdx)}
                                                     >
                                                         <FileSearch size={12} />
-                                                        {!isCompact && <span>{t('findings.detail')}</span>}
+                                                        {!isCompact && <span className="max-md:hidden">{t('findings.detail')}</span>}
                                                     </Button>
                                                 )}
                                                 <Button

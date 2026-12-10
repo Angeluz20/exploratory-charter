@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - jira-proxy
+
+  jira-proxy:
+    build: ./proxy
+    restart: unless-stopped
+    expose:
+      - "4000"

@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      # --audit-level=high: fails the build on high/critical advisories only.
+      # Moderate/low findings (mostly transitive build-tool noise with no
+      # runtime impact) are left unblocking so CI doesn't go red over
+      # something outside this repo's control with no fix available yet.
+      - run: npm audit --audit-level=high
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build

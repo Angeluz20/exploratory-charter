@@ -1,0 +1,10 @@
+{
+  "name": "jira-proxy",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Minimal reverse proxy forwarding browser requests to the Jira Cloud REST API server-side, bypassing Jira's lack of CORS support.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

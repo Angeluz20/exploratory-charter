@@ -24,7 +24,7 @@ export const AI_PRESETS = {
     custom:     { baseUrl: '', modelPh: 'nome-do-modelo' },
 };
 
-export function SetupScreen({ onDone, onCancel, onSkip, initialConfig, forceCredentialsStep = false }) {
+export function SetupScreen({ onDone, onCancel, onSkip, onDemo, initialConfig, forceCredentialsStep = false }) {
     const { t, lang, toggle: toggleLang } = useT();
     const isEditingExisting = !!initialConfig;
     const startAtCredentials = !isEditingExisting || forceCredentialsStep;
@@ -432,10 +432,20 @@ export function SetupScreen({ onDone, onCancel, onSkip, initialConfig, forceCred
                             </div>
                         )}
 
-                        {onSkip && (
-                            <div className="flex flex-col items-center gap-1 pt-1">
-                                <Button variant="ghost" size="sm" onClick={onSkip}>{t('setup.skipBtn')}</Button>
-                                <span className="text-[11px] text-on-s3">{t('setup.skipHint')}</span>
+                        {(onSkip || onDemo) && (
+                            <div className="flex flex-col items-center gap-3 pt-2 border-t border-white/[0.13]">
+                                {onDemo && (
+                                    <div className="flex flex-col items-center gap-1 pt-3">
+                                        <Button variant="outline" size="sm" onClick={onDemo}>{t('setup.demoBtn')}</Button>
+                                        <span className="text-[11px] text-on-s3">{t('setup.demoHint')}</span>
+                                    </div>
+                                )}
+                                {onSkip && (
+                                    <div className="flex flex-col items-center gap-1">
+                                        <Button variant="ghost" size="sm" onClick={onSkip}>{t('setup.skipBtn')}</Button>
+                                        <span className="text-[11px] text-on-s3">{t('setup.skipHint')}</span>
+                                    </div>
+                                )}
                             </div>
                         )}
                     </div>

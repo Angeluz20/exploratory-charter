@@ -6,6 +6,7 @@ import { safeSetItem } from '../utils/storage';
 import { loadHistory, buildHistoryEntry, appendHistory, clearStoredHistory } from '../utils/sessionHistory';
 import { persistEvidenceMedia, pruneEvidenceMedia, mediaKeysOf } from '../utils/evidenceStore';
 import { azGetCurrentSprint } from '../hooks/usePlatformApi';
+import { DEMO_CONFIG, isDemoFlagged, setDemoFlag, installDemoFetch, buildDemoSession, buildDemoHistory } from '../demo';
 
 const OFFLINE_KEY = 'qa_offline';
 
@@ -34,10 +35,12 @@ const AppContext = createContext(null);
 export function AppProvider({ children }) {
     const [config, setConfig] = useState(null);
     const [authLoading, setAuthLoading] = useState(true);
+    const startDemoRef = useRef(() => {});
 
     useEffect(() => {
         loadAndDecrypt().then(cfg => {
             if (cfg) setConfig(cfg);
+            else if (isDemoFlagged()) startDemoRef.current();
             else if (localStorage.getItem(OFFLINE_KEY) === '1') setConfig({ platform: 'offline' });
             setAuthLoading(false);
         });
@@ -45,6 +48,7 @@ export function AppProvider({ children }) {
 
     const handleLogin = useCallback((cfg) => {
         try { localStorage.removeItem(OFFLINE_KEY); } catch {  }
+        setDemoFlag(false);
         setConfig(cfg);
     }, []);
 
@@ -146,18 +150,34 @@ export function AppProvider({ children }) {
     const saveCurrentToHistory = useCallback(async (overrides = {}) => {
         const session = { ...sessionRef.current, ...overrides };
         const { findings, failed } = await persistEvidenceMedia(session.findings, genId);
-        const next = appendHistory(historyRef.current, buildHistoryEntry({ ...session, findings }));
+        const entry = buildHistoryEntry({ ...session, findings });
+        const demo = isDemoFlagged();
+        const next = demo ? [...historyRef.current, entry] : appendHistory(historyRef.current, entry);
         historyRef.current = next;
         setHistory(next);
-        pruneEvidenceMedia(mediaKeysOf(next));
+        if (!demo) pruneEvidenceMedia(mediaKeysOf(next));
         return failed;
     }, []);
     const clearHistory = useCallback(() => {
-        clearStoredHistory();
+        if (!isDemoFlagged()) {
+            clearStoredHistory();
+            pruneEvidenceMedia([]);
+        }
         historyRef.current = [];
         setHistory([]);
-        pruneEvidenceMedia([]);
     }, []);
+
+    const startDemo = useCallback((lang) => {
+        installDemoFetch();
+        setDemoFlag(true);
+        const l = lang || localStorage.getItem('qa_lang') || 'pt-BR';
+        loadSession(buildDemoSession(l));
+        const demoHistory = buildDemoHistory(l);
+        historyRef.current = demoHistory;
+        setHistory(demoHistory);
+        setConfig(DEMO_CONFIG);
+    }, [loadSession]);
+    useEffect(() => { startDemoRef.current = startDemo; }, [startDemo]);
 
     const [pendingSnapshot, setPendingSnapshot] = useState(null);
     const snapshotChecked = useRef(false);
@@ -178,6 +198,7 @@ export function AppProvider({ children }) {
 
     const [lastSavedAt, setLastSavedAt] = useState(null);
     const persistSnapshot = useCallback(() => {
+        if (isDemoFlagged()) { setLastSavedAt(Date.now()); return; }
         saveSnapshot(snapshotRef.current, () => setLastSavedAt(Date.now()));
     }, []);
 
@@ -249,6 +270,7 @@ export function AppProvider({ children }) {
     const handleLogout = useCallback(() => {
         clearStoredConfig();
         try { localStorage.removeItem(OFFLINE_KEY); } catch {  }
+        setDemoFlag(false);
         doReset();
         setPendingSnapshot(null);
         setWaitingList([]);
@@ -257,8 +279,9 @@ export function AppProvider({ children }) {
 
     return (
         <AppContext.Provider value={{
-            config, authLoading, handleLogin, handleLogout, enterOffline,
+            config, authLoading, handleLogin, handleLogout, enterOffline, startDemo,
             isOffline: config?.platform === 'offline',
+            isDemo: !!config?.demo,
             mission, setMission,
             scopeOpts, setScopeOpts, riskOpts, setRiskOpts, heurOpts, setHeurOpts,
             selScope, setSelScope, selRisk, setSelRisk, selHeur, setSelHeur,

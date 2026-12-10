@@ -71,9 +71,9 @@ function Inner() {
         setSelScope, setSelRisk, setSelHeur, setExploredScope,
         pendingSnapshot, restoreSnapshot, discardSnapshot,
         getSessionData, loadSession, queueCurrentSession, lastSavedAt,
-        enterOffline, isOffline,
+        enterOffline, isOffline, startDemo, isDemo,
     } = useApp();
-    const { t, toggle: toggleLang } = useT();
+    const { t, lang, toggle: toggleLang } = useT();
     const [paletteOpen, setPaletteOpen] = useState(false);
 
     const [sidebarHidden, setSidebarHidden] = useState(() => {
@@ -167,7 +167,8 @@ function Inner() {
                 }}
                 onCancel={config ? () => setChangingCredentials(false) : undefined}
                 onSkip={!config ? enterOffline : undefined}
-                initialConfig={isOffline ? null : config}
+                onDemo={!config ? () => startDemo(lang) : undefined}
+                initialConfig={isOffline || isDemo ? null : config}
                 forceCredentialsStep={changingCredentials}
             />
         );
@@ -250,7 +251,7 @@ function Inner() {
         }
     };
 
-    const openSettings = () => (isOffline ? setChangingCredentials(true) : setShowSetup(true));
+    const openSettings = () => (isOffline || isDemo ? setChangingCredentials(true) : setShowSetup(true));
 
     const handleLogoutClick = () => {
         setPendingConfirm({ msg: t('app.logoutConfirm'), onOk: handleLogout });
@@ -414,6 +415,14 @@ function Inner() {
                         <PlugZap size={12} /> {t('app.offlineBtn')}
                     </Button>
                 )}
+                {isDemo && (
+                    <div className="flex items-center gap-2" title={t('app.demoDesc')}>
+                        <span className="inline-flex items-center rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-on-surface">
+                            {t('app.demoBadge')}
+                        </span>
+                        <Button variant="outline" size="xs" onClick={handleLogoutClick}>{t('app.demoExit')}</Button>
+                    </div>
+                )}
 
                 <div className="flex items-center gap-2 ml-auto">
                     <Button
@@ -499,7 +508,7 @@ function Inner() {
 
             <div className="main-content">
 
-                {pendingSnapshot && (
+                {pendingSnapshot && !isDemo && (
                     <div className="page !pt-0 !pb-0">
                         <div role="status" className="mt-4 flex flex-wrap items-center gap-4 rounded-xl border border-primary/30 bg-primary/[0.08] px-5 py-4">
                             <History size={18} className="text-primary flex-shrink-0" aria-hidden="true" />

@@ -47,6 +47,7 @@ const t_data = {
       endedBannerTitle: 'Sessão encerrada', endedBannerDesc: 'Revise os achados e envie o relatório.', goReport: 'Ir para o relatório',
       endedToast: 'Sessão encerrada.', offlineTitle: 'Conecte para enviar os bugs', offlineDesc: 'Você está usando o app sem Azure DevOps/Jira. Exporte a sessão ou conecte uma plataforma para criar os work items.', offlineBtn: 'Conectar plataforma',
       offlineBadge: 'Sem plataforma',
+      demoBadge: 'Modo demonstração', demoDesc: 'Dados fictícios. O envio de bugs é simulado e nada sai do seu navegador.', demoExit: 'Sair da demo',
       plan: { kicker: 'Etapa 1 de 3 · Planejamento', title: 'Configurar Missão', subtitle: 'Defina o escopo e os objetivos da sua sessão de testes exploratórios.', missing: 'Falta preencher: {{fields}}', ready: 'Tudo pronto para iniciar' },
       execute: {
         title: 'Exploração Ativa', subtitle: 'Execute seus testes e registre achados simultaneamente.',
@@ -181,7 +182,7 @@ const t_data = {
       recordingTooLarge: 'Gravação excede 20 MB — encerre antes ou grave um trecho menor.',
     },
     setup: {
-      backToApp: 'Voltar ao app', skipBtn: 'Explorar sem conectar', skipHint: 'Você poderá conectar depois, ao enviar os bugs.',
+      demoBtn: 'Ver demonstração', demoHint: 'Explore com dados fictícios, sem conectar nada.', backToApp: 'Voltar ao app', skipBtn: 'Explorar sem conectar', skipHint: 'Você poderá conectar depois, ao enviar os bugs.',
       platform: 'Plataforma',
       aside: {
         title: 'Teste exploratório com rastreabilidade', progress: 'Progresso da configuração',
@@ -360,6 +361,7 @@ const t_data = {
       endedBannerTitle: 'Session ended', endedBannerDesc: 'Review the findings and send the report.', goReport: 'Go to report',
       endedToast: 'Session ended.', offlineTitle: 'Connect to send bugs', offlineDesc: 'You are using the app without Azure DevOps/Jira. Export the session or connect a platform to create the work items.', offlineBtn: 'Connect platform',
       offlineBadge: 'No platform',
+      demoBadge: 'Demo mode', demoDesc: 'Sample data. Bug sync is simulated and nothing leaves your browser.', demoExit: 'Exit demo',
       plan: { kicker: 'Step 1 of 3 · Planning', title: 'Configure Mission', subtitle: 'Define the scope and objectives of your exploratory testing session.', missing: 'Still missing: {{fields}}', ready: 'Ready to start' },
       execute: {
         title: 'Active Exploration', subtitle: 'Run your tests and log findings simultaneously.',
@@ -494,7 +496,7 @@ const t_data = {
       recordingTooLarge: 'Recording exceeds 20 MB — stop sooner or record a shorter clip.',
     },
     setup: {
-      backToApp: 'Back to app', skipBtn: 'Explore without connecting', skipHint: 'You can connect later, when sending bugs.',
+      demoBtn: 'View demo', demoHint: 'Explore with sample data, without connecting anything.', backToApp: 'Back to app', skipBtn: 'Explore without connecting', skipHint: 'You can connect later, when sending bugs.',
       platform: 'Platform',
       aside: {
         title: 'Exploratory testing with traceability', progress: 'Setup progress',

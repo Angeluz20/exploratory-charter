@@ -21,6 +21,14 @@ Métricas · Sobre   (sempre acessíveis pelo topo)
 | --- | --- |
 | ![Explorar](docs/screenshots/03-explorar.png) | ![Reportar](docs/screenshots/05-reportar.png) |
 
+## Experimente sem configurar nada
+
+Na tela inicial, clique em **Ver demonstração**. O app abre com uma sessão de exemplo já preenchida (missão, escopo, achados e conclusão), histórico de sessões anteriores e um Azure DevOps simulado. Dá para navegar por todas as telas, enviar os achados (o envio é simulado) e ver as métricas da equipe.
+
+- Os dados são fictícios e ficam só na memória do navegador. Nada é enviado para a internet e nenhuma credencial é salva.
+- O Azure simulado fica em `src/demo/`. Para ajustar os dados de exemplo, edite `src/demo/index.js` (sessão e histórico) e `src/demo/mockAzure.js` (bugs da equipe).
+- Para sair, use **Sair da demo** no topo. Os links de itens enviados apontam para endereços de exemplo e não abrem uma página real.
+
 ## Principais recursos
 
 - **Registro rápido de achados**: severidade em 1 clique (`Ctrl+Alt+1` a `Ctrl+Alt+6`), `Ctrl+Enter` registra, e o foco volta ao campo para o próximo achado.
@@ -34,6 +42,9 @@ Métricas · Sobre   (sempre acessíveis pelo topo)
 - **Preenchimento assistido por IA** (opcional): extrai título, passos e resultado esperado de um achado, usando uma API compatível com OpenAI configurada por você.
 - **Modo visitante**: dá para usar o app sem conectar nenhuma plataforma e conectar depois, só na hora de enviar os bugs.
 - **Métricas**: gráficos da sessão e visão dos bugs da equipe na sprint.
+
+![Métricas](docs/screenshots/06-metricas.png)
+
 - **Português e inglês**.
 - **Acessibilidade**: navegação por teclado, foco visível, `prefers-reduced-motion` e `prefers-contrast`.
 
@@ -103,6 +114,7 @@ src/
   hooks/                Integração com Azure DevOps e Jira
   utils/                Persistência, criptografia, relatórios, sincronização
   i18n/                 Textos em português e inglês
+  demo/                Dados de exemplo e Azure simulado da demonstração
 proxy/                  Proxy para Jira e IA
 docs/                   Documentação técnica e imagens
 ```

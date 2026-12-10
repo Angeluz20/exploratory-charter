@@ -40,7 +40,10 @@ export function AppProvider({ children }) {
     useEffect(() => {
         loadAndDecrypt().then(cfg => {
             if (cfg) setConfig(cfg);
-            else if (isDemoFlagged()) startDemoRef.current();
+            else if (isDemoFlagged() || new URLSearchParams(window.location.search).get('demo') === '1') {
+                startDemoRef.current();
+                if (window.location.search) window.history.replaceState(null, '', window.location.pathname);
+            }
             else if (localStorage.getItem(OFFLINE_KEY) === '1') setConfig({ platform: 'offline' });
             setAuthLoading(false);
         });

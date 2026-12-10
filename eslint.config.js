@@ -22,7 +22,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['proxy/**/*.js'],
+    files: ['proxy/**/*.js', 'vite.config.js'],
     languageOptions: {
       globals: globals.node,
     },

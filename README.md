@@ -4,6 +4,8 @@ Ferramenta web para conduzir e documentar **sessões de teste exploratório**: v
 
 Roda 100% no navegador. Não há backend nem banco de dados: sessões, histórico e credenciais ficam no próprio navegador.
 
+**[Abrir a demonstração online](https://angeluz20.github.io/exploratory-charter/?demo=1)**: roda no navegador, com dados fictícios e sem pedir nenhuma credencial.
+
 ![Planejar](docs/screenshots/02-planejar.png)
 
 ## Fluxo
@@ -23,7 +25,7 @@ Métricas · Sobre   (sempre acessíveis pelo topo)
 
 ## Experimente sem configurar nada
 
-Na tela inicial, clique em **Ver demonstração**. O app abre com uma sessão de exemplo já preenchida (missão, escopo, achados e conclusão), histórico de sessões anteriores e um Azure DevOps simulado. Dá para navegar por todas as telas, enviar os achados (o envio é simulado) e ver as métricas da equipe.
+Na tela inicial, clique em **Ver demonstração** (ou abra o link com `?demo=1` no fim, que entra direto nela). O app abre com uma sessão de exemplo já preenchida (missão, escopo, achados e conclusão), histórico de sessões anteriores e um Azure DevOps simulado. Dá para navegar por todas as telas, enviar os achados (o envio é simulado) e ver as métricas da equipe.
 
 - Os dados são fictícios e ficam só na memória do navegador. Nada é enviado para a internet e nenhuma credencial é salva.
 - O Azure simulado fica em `src/demo/`. Para ajustar os dados de exemplo, edite `src/demo/index.js` (sessão e histórico) e `src/demo/mockAzure.js` (bugs da equipe).
@@ -91,6 +93,16 @@ docker compose up --build
 ```
 
 Acesse `http://localhost:8080`. Sobem dois containers: o `web` (Nginx servindo o app) e o `jira-proxy`.
+
+## Publicar no GitHub Pages
+
+O workflow `.github/workflows/deploy.yml` gera o build e publica a cada push na `main`.
+
+1. No repositório, abra **Settings → Pages** e, em **Source**, escolha **GitHub Actions**.
+2. Faça um push na `main` (ou rode o workflow manualmente na aba **Actions**).
+3. O site fica em `https://<usuario>.github.io/<repositorio>/`.
+
+O prefixo do endereço vem da variável `VITE_BASE`, que o workflow define sozinho. Em desenvolvimento e no Docker ela fica vazia e o app roda na raiz. O Pages só serve arquivos estáticos, então Jira e IA (que precisam do proxy) não funcionam por lá. A demonstração funciona por completo.
 
 ## Jira e IA exigem um proxy
 
